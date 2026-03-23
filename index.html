@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyrta Graduation | Happy Moments, Never Ending Stories</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-dark: #000000;
+            --bg-light: #ffffff;
+            --grey-100: #f5f5f5;
+            --grey-400: #9ca3af;
+            --grey-800: #1f2937;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--bg-light);
+            color: var(--bg-dark);
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .gallery-item img {
+            filter: grayscale(100%);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .btn-outline {
+            border: 1px solid currentColor;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-dark);
+            color: var(--bg-light);
+        }
+
+        #bookingModal {
+            display: none;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        .form-input {
+            border: none;
+            border-bottom: 1px solid #ccc;
+            border-radius: 0;
+            padding-left: 0;
+            background: transparent;
+        }
+
+        .form-input:focus {
+            border-bottom: 1px solid #000;
+            box-shadow: none;
+            outline: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #333; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-black/5 py-5 px-8 md:px-16 flex justify-between items-center">
+        <div class="text-2xl font-bold brand-font uppercase tracking-tighter italic">Vyrta</div>
+        <div class="hidden md:flex space-x-10 text-xs uppercase tracking-widest font-semibold">
+            <a href="#home" class="hover:opacity-50 transition">Home</a>
+            <a href="#gallery" class="hover:opacity-50 transition">Portfolio</a>
+            <a href="#services" class="hover:opacity-50 transition">Services</a>
+            <button onclick="openModal()" class="text-black font-bold border-b border-black">Book Now</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero-section h-screen flex items-center justify-center text-center px-4">
+        <div class="max-w-4xl text-white">
+            <p class="text-sm uppercase tracking-[0.5em] mb-6 opacity-80">Vyrta Graduation Photography</p>
+            <h1 class="text-5xl md:text-8xl mb-8 leading-tight">Happy Moments,<br><span class="italic font-light">Never Ending Stories</span></h1>
+            <div class="flex flex-col md:flex-row justify-center gap-6 mt-12">
+                <button onclick="openModal()" class="bg-white text-black px-10 py-4 rounded-none font-bold text-sm uppercase tracking-widest hover:bg-black hover:text-white transition duration-500">
+                    Get Started
+                </button>
+                <a href="#gallery" class="border border-white/40 text-white px-10 py-4 rounded-none font-bold text-sm uppercase tracking-widest hover:bg-white hover:text-black transition duration-500">
+                    The Gallery
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-8 max-w-5xl text-center">
+            <h2 class="text-3xl md:text-4xl brand-font mb-8">Estetika Abadi untuk Pencapaian Bersejarah</h2>
+            <p class="text-slate-500 leading-relaxed text-lg font-light">Kami percaya bahwa kelulusan bukan sekadar akhir dari sebuah studi, melainkan awal dari cerita baru. Vyrta hadir untuk menangkap emosi, kebanggaan, dan kebahagiaan dalam komposisi visual monokromatik yang elegan dan berkelas.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section id="gallery" class="pb-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="gallery-item relative group overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756ebafe3?q=80&w=2070&auto=format&fit=crop" alt="Foto Wisuda 1">
+                    <div class="absolute bottom-6 left-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <p class="text-xs uppercase tracking-widest">Portrait</p>
+                        <h4 class="text-xl brand-font">The Scholar</h4>
+                    </div>
+                </div>
+                <div class="gallery-item relative group overflow-hidden lg:mt-12">
+                    <img src="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?q=80&w=2070&auto=format&fit=crop" alt="Foto Wisuda 2">
+                    <div class="absolute bottom-6 left-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <p class="text-xs uppercase tracking-widest">Outdoor</p>
+                        <h4 class="text-xl brand-font">Open Field</h4>
+                    </div>
+                </div>
+                <div class="gallery-item relative group overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1531844251246-9a1bfaae0d70?q=80&w=2070&auto=format&fit=crop" alt="Foto Wisuda 3">
+                    <div class="absolute bottom-6 left-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <p class="text-xs uppercase tracking-widest">Moment</p>
+                        <h4 class="text-xl brand-font">The Toss</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-16">
+                <button onclick="openModal()" class="btn-outline px-12 py-4 text-xs uppercase tracking-[0.3em] font-bold">More Work</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 bg-zinc-50 border-y border-black/5">
+        <div class="container mx-auto px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl brand-font mb-6 italic">Signature Services</h2>
+                    <div class="space-y-8 mt-10">
+                        <div class="border-b border-black/10 pb-4">
+                            <h3 class="text-lg font-bold uppercase tracking-tighter">Studio Editorial</h3>
+                            <p class="text-sm text-slate-500 mt-2 font-light">Pemotretan bergaya majalah dengan pencahayaan studio terkontrol untuk hasil yang tajam dan prestisius.</p>
+                        </div>
+                        <div class="border-b border-black/10 pb-4">
+                            <h3 class="text-lg font-bold uppercase tracking-tighter">Journalistic Outdoor</h3>
+                            <p class="text-sm text-slate-500 mt-2 font-light">Menangkap momen spontan di lokasi kampus pilihan Anda dengan gaya penceritaan visual yang jujur.</p>
+                        </div>
+                        <div class="border-b border-black/10 pb-4">
+                            <h3 class="text-lg font-bold uppercase tracking-tighter">Fine Art Album</h3>
+                            <p class="text-sm text-slate-500 mt-2 font-light">Dokumentasi fisik berupa album eksklusif dengan kertas berkualitas museum yang tahan lama.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-black p-12 text-white">
+                    <h3 class="text-2xl brand-font mb-8">Investasi Kenangan</h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center border-b border-white/20 pb-2">
+                            <span>Solo session</span>
+                            <span class="font-bold">IDR 850k</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/20 pb-2">
+                            <span>Group of 5</span>
+                            <span class="font-bold">IDR 1.500k</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/20 pb-2">
+                            <span>Family Legacy</span>
+                            <span class="font-bold">IDR 2.200k</span>
+                        </div>
+                    </div>
+                    <button onclick="openModal()" class="w-full mt-10 bg-white text-black py-4 font-bold text-xs uppercase tracking-widest hover:bg-zinc-200 transition">Inquiry Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-white text-center">
+        <div class="brand-font text-4xl mb-4 italic tracking-tighter">Vyrta</div>
+        <p class="text-xs uppercase tracking-[0.4em] text-slate-400 mb-8">Happy Moments, Never Ending Stories</p>
+        <div class="w-12 h-[1px] bg-black mx-auto mb-8"></div>
+        <p class="text-xs text-slate-400">&copy; 2024 Vyrta Graduation. Photography for the sophisticated.</p>
+    </footer>
+
+    <!-- MODAL FORM -->
+    <div id="bookingModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="bg-white max-w-lg w-full p-8 md:p-12 relative animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-2xl hover:rotate-90 transition-transform duration-300">&times;</button>
+            
+            <div class="mb-10">
+                <h3 class="text-3xl brand-font italic">Reservation</h3>
+                <p class="text-sm text-slate-400 uppercase tracking-widest mt-2">Lengkapi data diri Anda</p>
+            </div>
+
+            <form id="waForm" class="space-y-8">
+                <div class="relative">
+                    <label class="text-[10px] uppercase tracking-widest text-slate-400 block mb-1">Nama Lengkap</label>
+                    <input type="text" id="userName" required class="form-input w-full text-lg" placeholder="Masukkan nama...">
+                </div>
+                <div class="relative">
+                    <label class="text-[10px] uppercase tracking-widest text-slate-400 block mb-1">Alamat Penjemputan / Domisili</label>
+                    <input type="text" id="userAddress" required class="form-input w-full text-lg" placeholder="Masukkan alamat...">
+                </div>
+                <div class="relative">
+                    <label class="text-[10px] uppercase tracking-widest text-slate-400 block mb-1">Pilihan Paket</label>
+                    <select id="userPackage" class="form-input w-full text-lg appearance-none cursor-pointer">
+                        <option value="Solo Session">Solo Session</option>
+                        <option value="Group Session">Group Session</option>
+                        <option value="Family Legacy">Family Legacy</option>
+                        <option value="Custom Inquiry">Custom Inquiry</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-black text-white py-5 font-bold text-xs uppercase tracking-[0.3em] hover:bg-zinc-800 transition shadow-xl">
+                    Kirim via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('bookingModal');
+        const waForm = document.getElementById('waForm');
+
+        function openModal() {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        waForm.onsubmit = function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('userName').value;
+            const address = document.getElementById('userAddress').value;
+            const packageChosen = document.getElementById('userPackage').value;
+            
+            // Nomor WhatsApp Agensi
+            const phoneNumber = "1234567"; 
+            
+            // Format Pesan
+            const message = `RESERVASI VYRTA GRADUATION%0A--------------------------%0A%0ANama: ${encodeURIComponent(name)}%0AAlamat: ${encodeURIComponent(address)}%0APaket: ${encodeURIComponent(packageChosen)}%0A%0A*Saya ingin konsultasi lebih lanjut mengenai jadwal pemotretan.*`;
+
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+            closeModal();
+        };
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
